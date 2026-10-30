@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger" | "dark";
   size?: "sm" | "md" | "lg";
   href?: string;
   external?: boolean;
@@ -29,26 +29,31 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
+    // Mailwright pill-shaped buttons
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-all duration-200 select-none rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-range-lime focus-visible:ring-offset-2 focus-visible:ring-offset-range-charcoal active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50";
+      "inline-flex items-center justify-center font-medium transition-all duration-200 select-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B35022] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7F2] active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50";
 
     const variantStyles = {
+      // Mailwright signature terracotta button
       primary:
-        "bg-range-lime text-range-charcoal font-semibold hover:bg-range-lime-hover shadow-lime-glow hover:shadow-lime-glow-lg",
+        "bg-[#B35022] text-white font-semibold hover:bg-[#9B4119] shadow-terracotta-sm hover:shadow-terracotta-md",
+      // Mailwright light pill button
       secondary:
-        "bg-range-surface border border-range-border text-range-ivory hover:bg-range-surface-light hover:border-range-border-highlight",
+        "bg-white border border-[#E0D8CB] text-[#1C1917] hover:bg-[#F7F2EA] hover:border-[#D6CABB] shadow-sm",
       outline:
-        "bg-transparent border border-range-border text-range-ivory hover:border-range-lime/60 hover:text-range-lime",
+        "bg-transparent border border-[#D6CABB] text-[#1C1917] hover:border-[#B35022] hover:text-[#B35022]",
       ghost:
-        "bg-transparent text-range-ivory hover:text-range-lime hover:bg-range-surface/60",
+        "bg-transparent text-[#1C1917] hover:text-[#B35022] hover:bg-[#F3EDE2]",
+      dark:
+        "bg-[#161514] border border-[#2B2824] text-white hover:bg-[#25221F]",
       danger:
-        "bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20",
+        "bg-red-50 text-red-700 border border-red-200 hover:bg-red-100",
     };
 
     const sizeStyles = {
-      sm: "text-xs px-3 py-1.5 gap-1.5 tracking-wide",
-      md: "text-sm px-4 py-2.5 gap-2 tracking-wide",
-      lg: "text-base px-6 py-3.5 gap-2.5 tracking-wide",
+      sm: "text-xs px-3.5 py-1.5 gap-1.5 tracking-wide",
+      md: "text-sm px-5 py-2.5 gap-2 tracking-wide",
+      lg: "text-base px-7 py-3.5 gap-2.5 tracking-wide",
     };
 
     const content = (

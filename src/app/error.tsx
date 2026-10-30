@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { RotateCcw, AlertTriangle } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 
 export default function ErrorBoundary({
   error,
@@ -19,15 +19,15 @@ export default function ErrorBoundary({
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-24 sm:py-32 text-center space-y-6">
-      <Badge variant="warning" size="md">
+      <Badge variant="terracotta" size="md">
         System Interruption
       </Badge>
 
-      <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-range-ivory">
+      <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917]">
         Execution Exception Encountered
       </h1>
 
-      <p className="text-sm sm:text-base text-range-ivory-dim leading-relaxed max-w-lg mx-auto">
+      <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-lg mx-auto">
         A client-side execution interruption occurred. The telemetry monitor has captured the exception diagnostic.
       </p>
 

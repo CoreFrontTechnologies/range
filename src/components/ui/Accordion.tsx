@@ -39,7 +39,7 @@ export function Accordion({
   };
 
   return (
-    <div className={cn("divide-y divide-range-border border-y border-range-border", className)}>
+    <div className={cn("divide-y divide-[#E5DDD0] border-y border-[#E5DDD0]", className)}>
       {items.map((item) => {
         const isOpen = openIds.includes(item.id);
         const headerId = `accordion-header-${item.id}`;
@@ -54,15 +54,15 @@ export function Accordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(item.id)}
-                className="flex w-full items-center justify-between py-5 text-left transition-colors hover:text-range-lime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-range-lime"
+                className="flex w-full items-center justify-between py-5 text-left transition-colors hover:text-[#B35022] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B35022]"
               >
-                <span className="font-display text-base md:text-lg font-semibold text-range-ivory group-hover:text-range-lime">
+                <span className="font-serif text-base md:text-xl font-bold text-[#1C1917] group-hover:text-[#B35022]">
                   {item.title}
                 </span>
                 <span
                   className={cn(
-                    "ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded border border-range-border bg-range-surface text-range-muted transition-transform duration-200 group-hover:border-range-lime/40 group-hover:text-range-lime",
-                    isOpen && "rotate-180 border-range-lime/50 text-range-lime"
+                    "ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E0D8CB] bg-white text-[#78716C] transition-all duration-200 group-hover:border-[#B35022]/40 group-hover:text-[#B35022]",
+                    isOpen && "rotate-180 border-[#B35022]/50 text-[#B35022] bg-[#FAF7F2]"
                   )}
                 >
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function Accordion({
                 isOpen ? "pb-6 opacity-100" : "max-h-0 opacity-0"
               )}
             >
-              <div className="prose prose-invert max-w-none text-sm md:text-base leading-relaxed text-range-ivory-dim">
+              <div className="max-w-none text-sm md:text-base leading-relaxed text-[#44403C]">
                 {typeof item.content === "string" ? (
                   <p>{item.content}</p>
                 ) : (

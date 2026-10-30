@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertTriangle, CheckCircle, Send, Shield, Info, ExternalLink } from "lucide-react";
+import { AlertTriangle, CheckCircle, Send, Info } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import Link from "next/link";
@@ -130,24 +130,24 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-xl border border-range-border bg-range-obsidian p-6 md:p-10 shadow-2xl">
-      <div className="mb-8 border-b border-range-border pb-6">
+    <div className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-10 shadow-subtle-card">
+      <div className="mb-8 border-b border-[#E5DDD0] pb-6">
         <Badge variant="lime" size="sm" className="mb-2.5">
           Commercial Engagement
         </Badge>
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-range-ivory">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
           Initiate a Growth Diagnostic
         </h2>
-        <p className="mt-2 text-sm md:text-base text-range-ivory-dim leading-relaxed">
+        <p className="mt-2 text-sm sm:text-base text-[#57534E] leading-relaxed">
           Provide accurate context regarding your commercial offer, media spend, and how inquiries are currently qualified before entering sales attention.
         </p>
       </div>
 
       {/* Security Warning Notice */}
-      <div className="mb-8 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 flex items-start gap-3 text-xs text-amber-200/90">
-        <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
+      <div className="mb-8 rounded-xl border border-amber-200 bg-amber-50 p-4 flex items-start gap-3 text-xs text-amber-900">
+        <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />
         <div>
-          <span className="font-bold uppercase tracking-wider block text-amber-300 mb-0.5">
+          <span className="font-bold uppercase tracking-wider block text-amber-800 mb-0.5 font-mono">
             Security & Confidentiality Protocol
           </span>
           <p className="leading-relaxed">
@@ -160,8 +160,8 @@ export function ContactForm() {
         {/* Row 1: Name and Business Email */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="fullName" className="block text-xs font-medium text-range-ivory mb-2">
-              Full Name <span className="text-range-lime">*</span>
+            <label htmlFor="fullName" className="block text-xs font-semibold text-[#1C1917] mb-2">
+              Full Name <span className="text-[#B35022]">*</span>
             </label>
             <input
               id="fullName"
@@ -169,14 +169,14 @@ export function ContactForm() {
               required
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
               placeholder="e.g. Sarah Jenkins"
             />
           </div>
 
           <div>
-            <label htmlFor="businessEmail" className="block text-xs font-medium text-range-ivory mb-2">
-              Corporate / Business Email <span className="text-range-lime">*</span>
+            <label htmlFor="businessEmail" className="block text-xs font-semibold text-[#1C1917] mb-2">
+              Corporate / Business Email <span className="text-[#B35022]">*</span>
             </label>
             <input
               id="businessEmail"
@@ -184,7 +184,7 @@ export function ContactForm() {
               required
               value={formData.businessEmail}
               onChange={(e) => setFormData({ ...formData, businessEmail: e.target.value })}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
               placeholder="sarah@yourcompany.com"
             />
           </div>
@@ -193,8 +193,8 @@ export function ContactForm() {
         {/* Row 2: Company Name and Website URL */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="companyName" className="block text-xs font-medium text-range-ivory mb-2">
-              Company Name <span className="text-range-lime">*</span>
+            <label htmlFor="companyName" className="block text-xs font-semibold text-[#1C1917] mb-2">
+              Company Name <span className="text-[#B35022]">*</span>
             </label>
             <input
               id="companyName"
@@ -202,14 +202,14 @@ export function ContactForm() {
               required
               value={formData.companyName}
               onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
               placeholder="Enterprise Technologies LLC"
             />
           </div>
 
           <div>
-            <label htmlFor="websiteUrl" className="block text-xs font-medium text-range-ivory mb-2">
-              Website URL <span className="text-range-lime">*</span>
+            <label htmlFor="websiteUrl" className="block text-xs font-semibold text-[#1C1917] mb-2">
+              Website URL <span className="text-[#B35022]">*</span>
             </label>
             <input
               id="websiteUrl"
@@ -217,7 +217,7 @@ export function ContactForm() {
               required
               value={formData.websiteUrl}
               onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
               placeholder="https://yourcompany.com"
             />
           </div>
@@ -226,14 +226,14 @@ export function ContactForm() {
         {/* Row 3: Business Type & Monthly Media Budget */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
-            <label htmlFor="businessType" className="block text-xs font-medium text-range-ivory mb-2">
+            <label htmlFor="businessType" className="block text-xs font-semibold text-[#1C1917] mb-2">
               Business Model Classification
             </label>
             <select
               id="businessType"
               value={formData.businessType}
               onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
             >
               <option value="b2b-services">B2B Consultative or Technical Services</option>
               <option value="sales-assisted-saas">Sales-Assisted Software or SaaS</option>
@@ -244,14 +244,14 @@ export function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="monthlyBudget" className="block text-xs font-medium text-range-ivory mb-2">
+            <label htmlFor="monthlyBudget" className="block text-xs font-semibold text-[#1C1917] mb-2">
               Approximate Monthly Media Spend (USD, Optional)
             </label>
             <select
               id="monthlyBudget"
               value={formData.monthlyBudget}
               onChange={(e) => setFormData({ ...formData, monthlyBudget: e.target.value })}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
             >
               <option value="">Select range...</option>
               <option value="under-10k">Under $10,000 / month</option>
@@ -265,7 +265,7 @@ export function ContactForm() {
 
         {/* Services of Interest */}
         <div>
-          <label className="block text-xs font-medium text-range-ivory mb-2.5">
+          <label className="block text-xs font-semibold text-[#1C1917] mb-2.5">
             Practice Areas of Interest (Select all that apply)
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -274,17 +274,17 @@ export function ContactForm() {
               return (
                 <label
                   key={service.id}
-                  className={`flex items-center gap-2.5 rounded border p-3 cursor-pointer text-xs transition-colors ${
+                  className={`flex items-center gap-2.5 rounded-lg border p-3 cursor-pointer text-xs transition-colors ${
                     isChecked
-                      ? "border-range-lime bg-range-surface text-range-ivory"
-                      : "border-range-border bg-range-surface/50 text-range-muted hover:border-range-border-highlight"
+                      ? "border-[#B35022] bg-[#FAF7F2] text-[#1C1917] font-medium"
+                      : "border-[#E5DDD0] bg-white text-[#57534E] hover:border-[#D6CABB]"
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={isChecked}
                     onChange={() => handleServiceToggle(service.id)}
-                    className="h-4 w-4 rounded border-range-border text-range-lime focus:ring-range-lime bg-range-charcoal"
+                    className="h-4 w-4 rounded border-[#E0D8CB] text-[#B35022] focus:ring-[#B35022]"
                   />
                   <span>{service.label}</span>
                 </label>
@@ -295,7 +295,7 @@ export function ContactForm() {
 
         {/* Current Channels */}
         <div>
-          <label className="block text-xs font-medium text-range-ivory mb-2.5">
+          <label className="block text-xs font-semibold text-[#1C1917] mb-2.5">
             Current Advertising Channels Operated
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -304,17 +304,17 @@ export function ContactForm() {
               return (
                 <label
                   key={channel}
-                  className={`flex items-center gap-2 rounded border p-2.5 cursor-pointer text-xs transition-colors ${
+                  className={`flex items-center gap-2 rounded-lg border p-2.5 cursor-pointer text-xs transition-colors ${
                     isChecked
-                      ? "border-range-lime bg-range-surface text-range-ivory"
-                      : "border-range-border bg-range-surface/50 text-range-muted hover:border-range-border-highlight"
+                      ? "border-[#B35022] bg-[#FAF7F2] text-[#1C1917] font-medium"
+                      : "border-[#E5DDD0] bg-white text-[#57534E] hover:border-[#D6CABB]"
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={isChecked}
                     onChange={() => handleChannelToggle(channel)}
-                    className="h-3.5 w-3.5 rounded border-range-border text-range-lime focus:ring-range-lime bg-range-charcoal"
+                    className="h-3.5 w-3.5 rounded border-[#E0D8CB] text-[#B35022] focus:ring-[#B35022]"
                   />
                   <span>{channel}</span>
                 </label>
@@ -325,7 +325,7 @@ export function ContactForm() {
 
         {/* Current Qualification Process */}
         <div>
-          <label htmlFor="currentQualification" className="block text-xs font-medium text-range-ivory mb-2">
+          <label htmlFor="currentQualification" className="block text-xs font-semibold text-[#1C1917] mb-2">
             How Are Leads Currently Qualified Before Sales Outreach?
           </label>
           <textarea
@@ -333,15 +333,15 @@ export function ContactForm() {
             rows={2}
             value={formData.currentQualification}
             onChange={(e) => setFormData({ ...formData, currentQualification: e.target.value })}
-            className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+            className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
             placeholder="e.g. Form captures company size; SDR team verifies budget on 15-minute qualification calls..."
           />
         </div>
 
         {/* Message / Primary Commercial Challenge */}
         <div>
-          <label htmlFor="message" className="block text-xs font-medium text-range-ivory mb-2">
-            Primary Commercial Challenge & Context <span className="text-range-lime">*</span>
+          <label htmlFor="message" className="block text-xs font-semibold text-[#1C1917] mb-2">
+            Primary Commercial Challenge & Context <span className="text-[#B35022]">*</span>
           </label>
           <textarea
             id="message"
@@ -349,37 +349,37 @@ export function ContactForm() {
             rows={4}
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+            className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
             placeholder="Describe where the disconnect currently occurs between advertising expenditure, landing pages, tracking, and accepted sales pipeline..."
           />
         </div>
 
         {/* Submission Feedback Status Banners */}
         {responseStatus.type === "unconfigured" && (
-          <div className="rounded-lg border border-amber-500/40 bg-range-surface p-4 text-xs space-y-2">
-            <div className="flex items-center gap-2 text-amber-300 font-bold">
-              <Info className="h-4 w-4" />
+          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs space-y-2">
+            <div className="flex items-center gap-2 text-amber-900 font-bold">
+              <Info className="h-4 w-4 text-amber-700" />
               <span>Submission Pipeline Status: Pending Inbox Credentials</span>
             </div>
-            <p className="text-range-ivory-dim leading-relaxed">
+            <p className="text-[#44403C] leading-relaxed">
               {responseStatus.details}
             </p>
-            <div className="pt-2 border-t border-range-border/60 text-[11px] text-range-muted">
-              <strong>Integration Path:</strong> To activate direct email routing, configure the <code className="text-range-lime font-mono">RESEND_API_KEY</code> and <code className="text-range-lime font-mono">CONTACT_NOTIFICATION_EMAIL</code> variables in your deployment environment.
+            <div className="pt-2 border-t border-amber-200 text-[11px] text-[#78716C]">
+              <strong>Integration Path:</strong> To activate direct email routing, configure the <code className="text-[#B35022] font-mono">RESEND_API_KEY</code> and <code className="text-[#B35022] font-mono">CONTACT_NOTIFICATION_EMAIL</code> variables in your deployment environment.
             </div>
           </div>
         )}
 
         {responseStatus.type === "success" && (
-          <div className="rounded-lg border border-range-lime/50 bg-range-lime-subtle p-4 text-xs flex items-center gap-2.5 text-range-lime font-medium">
-            <CheckCircle className="h-5 w-5 shrink-0" />
+          <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-xs flex items-center gap-2.5 text-emerald-800 font-medium">
+            <CheckCircle className="h-5 w-5 shrink-0 text-emerald-600" />
             <span>{responseStatus.message}</span>
           </div>
         )}
 
         {responseStatus.type === "error" && (
-          <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-xs flex items-center gap-2.5 text-red-300 font-medium">
-            <AlertTriangle className="h-5 w-5 shrink-0" />
+          <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-xs flex items-center gap-2.5 text-red-800 font-medium">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-red-600" />
             <span>{responseStatus.message}</span>
           </div>
         )}
@@ -396,9 +396,9 @@ export function ContactForm() {
             Submit Commercial Inquiry
           </Button>
 
-          <p className="text-[11px] text-range-muted max-w-sm leading-normal">
+          <p className="text-[11px] text-[#78716C] max-w-sm leading-normal">
             By submitting, you acknowledge that information provided will be evaluated strictly for commercial suitability. View our{" "}
-            <Link href="/privacy" className="text-range-ivory underline hover:text-range-lime">
+            <Link href="/privacy" className="text-[#1C1917] underline hover:text-[#B35022]">
               Privacy and Legal Notice
             </Link>.
           </p>

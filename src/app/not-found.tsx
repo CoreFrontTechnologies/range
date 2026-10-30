@@ -1,21 +1,20 @@
 import React from "react";
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import { ArrowLeft, Compass } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-24 sm:py-32 text-center space-y-6">
-      <Badge variant="warning" size="md">
-        404 — Routing Anomaly
+      <Badge variant="terracotta" size="md">
+        404 — Document Not Found
       </Badge>
 
-      <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-range-ivory tracking-tight">
+      <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#1C1917] tracking-tight">
         Document Not Found
       </h1>
 
-      <p className="text-base text-range-ivory-dim leading-relaxed max-w-lg mx-auto">
+      <p className="text-base text-[#57534E] leading-relaxed max-w-lg mx-auto">
         The requested path does not map to an active architectural node or publication. Please verify the URL or return to the platform overview.
       </p>
 

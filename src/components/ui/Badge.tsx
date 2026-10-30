@@ -15,21 +15,22 @@ export function Badge({
   className,
 }: BadgeProps) {
   const variantStyles = {
-    lime: "bg-range-lime/10 text-range-lime border-range-lime/30",
-    neutral: "bg-range-surface border-range-border text-range-ivory-dim",
-    outline: "bg-transparent border-range-border text-range-muted",
-    warning: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+    // Mailwright terracotta pill badge
+    lime: "bg-[#B35022]/10 text-[#B35022] border-[#B35022]/30",
+    neutral: "bg-white border-[#E0D8CB] text-[#44403C] shadow-xs",
+    outline: "bg-transparent border-[#D6CABB] text-[#78716C]",
+    warning: "bg-amber-50 text-amber-800 border-amber-200",
   };
 
   const sizeStyles = {
-    sm: "text-[10px] uppercase tracking-widest px-2 py-0.5",
-    md: "text-xs tracking-wider px-2.5 py-1",
+    sm: "text-[10px] uppercase tracking-wider px-2.5 py-0.5",
+    md: "text-xs tracking-wide px-3 py-1",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded font-mono font-medium border select-none",
+        "inline-flex items-center gap-1.5 rounded-full font-mono font-medium border select-none",
         variantStyles[variant],
         sizeStyles[size],
         className

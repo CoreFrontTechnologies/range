@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { servicesData } from "@/data/services";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { ArrowRight, CheckCircle2, Shield, Layers, HelpCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Shield } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Core Practice Areas & Services",
@@ -14,33 +14,33 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 space-y-20 bg-[#FAF7F2]">
       {/* Header */}
       <div className="max-w-3xl space-y-4">
         <Badge variant="lime" size="md">
           Practice Disciplines
         </Badge>
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-range-ivory tracking-tight">
-          Services Structured Around <span className="text-range-lime">Commercial Intent</span> and Qualification.
+        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#1C1917] tracking-tight">
+          Services Structured Around <span className="text-[#B35022]">Commercial Intent</span> and Qualification.
         </h1>
-        <p className="text-lg text-range-ivory-dim leading-relaxed">
+        <p className="text-base sm:text-lg text-[#57534E] leading-relaxed">
           Range approaches performance marketing not as an ad-buying exercise, but as a connected operational system spanning media channels, conversion landing pages, attribution telemetry, and sales handoffs.
         </p>
       </div>
 
       {/* Services Grid */}
       <div className="space-y-12">
-        {servicesData.map((service, index) => (
+        {servicesData.map((service) => (
           <div
             key={service.slug}
             id={service.slug}
-            className="rounded-2xl border border-range-border bg-range-obsidian p-8 lg:p-12 hover:border-range-lime/40 transition-colors"
+            className="rounded-3xl border border-[#E5DDD0] bg-white p-8 lg:p-12 hover:border-[#B35022]/40 transition-colors shadow-subtle-card"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column (5 cols) */}
               <div className="lg:col-span-5 space-y-4">
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm font-bold text-range-lime">
+                  <span className="font-mono text-sm font-bold text-[#B35022]">
                     {service.number}
                   </span>
                   <Badge variant="neutral" size="sm">
@@ -48,15 +48,15 @@ export default function ServicesPage() {
                   </Badge>
                 </div>
 
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-range-ivory leading-tight">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] leading-tight">
                   {service.title}
                 </h2>
 
-                <p className="text-sm font-mono text-range-lime">
+                <p className="text-sm font-serif italic text-[#B35022]">
                   "{service.tagline}"
                 </p>
 
-                <p className="text-sm sm:text-base text-range-ivory-dim leading-relaxed">
+                <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
                   {service.summary}
                 </p>
 
@@ -73,16 +73,16 @@ export default function ServicesPage() {
               </div>
 
               {/* Right Column: Problem, Work & Evaluation (7 cols) */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 bg-range-surface p-6 rounded-xl border border-range-border">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 bg-[#FAF7F2] p-6 sm:p-7 rounded-2xl border border-[#E5DDD0]">
                 {/* Addressed Friction Points */}
                 <div className="space-y-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-range-muted block">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#78716C] font-bold block">
                     Friction Points Addressed
                   </span>
-                  <ul className="space-y-2 text-xs text-range-ivory-dim">
+                  <ul className="space-y-2 text-xs text-[#57534E]">
                     {service.addresses.slice(0, 3).map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="text-range-lime font-mono">•</span>
+                        <span className="text-[#B35022] font-mono">•</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -91,13 +91,13 @@ export default function ServicesPage() {
 
                 {/* Primary Deliverables */}
                 <div className="space-y-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-range-muted block">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#78716C] font-bold block">
                     Key Deliverables
                   </span>
-                  <ul className="space-y-2 text-xs text-range-ivory-dim">
+                  <ul className="space-y-2 text-xs text-[#57534E]">
                     {service.deliverables.slice(0, 3).map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-range-lime shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#B35022] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -105,11 +105,11 @@ export default function ServicesPage() {
                 </div>
 
                 {/* Commercial Relevance */}
-                <div className="sm:col-span-2 pt-4 border-t border-range-border/60">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-range-lime block mb-1">
+                <div className="sm:col-span-2 pt-4 border-t border-[#E5DDD0]">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#B35022] font-bold block mb-1">
                     Commercial Relevance:
                   </span>
-                  <p className="text-xs text-range-ivory-dim italic leading-relaxed">
+                  <p className="text-xs text-[#57534E] font-serif italic leading-relaxed">
                     {service.businessRelevance}
                   </p>
                 </div>
@@ -120,9 +120,9 @@ export default function ServicesPage() {
       </div>
 
       {/* Boundary & Scope Disclaimers */}
-      <div className="rounded-xl border border-range-border bg-range-surface p-8 text-xs text-range-ivory-dim space-y-4">
-        <div className="flex items-center gap-2 text-range-ivory font-bold text-sm">
-          <Shield className="h-4 w-4 text-range-lime" />
+      <div className="rounded-2xl border border-[#E5DDD0] bg-white p-8 text-xs text-[#57534E] space-y-3 shadow-subtle-card">
+        <div className="flex items-center gap-2 text-[#1C1917] font-bold text-sm">
+          <Shield className="h-4 w-4 text-[#B35022]" />
           <span>Operational Boundaries & Scope Standards</span>
         </div>
         <p className="leading-relaxed">
@@ -131,11 +131,11 @@ export default function ServicesPage() {
       </div>
 
       {/* CTA */}
-      <div className="rounded-xl border border-range-lime/30 bg-range-obsidian p-8 sm:p-12 text-center space-y-4">
-        <h3 className="font-display text-2xl sm:text-3xl font-bold text-range-ivory">
+      <div className="rounded-3xl border border-[#E5DDD0] bg-white p-8 sm:p-12 text-center space-y-4 shadow-subtle-card">
+        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
           Need an Objective Diagnosis of Your Marketing Economics?
         </h3>
-        <p className="text-sm text-range-ivory-dim max-w-xl mx-auto">
+        <p className="text-sm text-[#57534E] max-w-xl mx-auto">
           Share your current media channels, monthly expenditure, and sales qualification rules for a candid assessment.
         </p>
         <div className="pt-2">

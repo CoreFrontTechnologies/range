@@ -10,9 +10,9 @@ interface LogoProps {
 
 export function Logo({ className, showMonogram = true, size = "md" }: LogoProps) {
   const sizeClasses = {
-    sm: "text-lg tracking-wider",
-    md: "text-xl tracking-widest",
-    lg: "text-2xl tracking-[0.2em]",
+    sm: "text-lg tracking-normal",
+    md: "text-xl tracking-normal",
+    lg: "text-2xl tracking-normal",
   };
 
   const iconSizes = {
@@ -25,7 +25,7 @@ export function Logo({ className, showMonogram = true, size = "md" }: LogoProps)
     <Link
       href="/"
       className={cn(
-        "group inline-flex items-center gap-2.5 font-bold transition-opacity hover:opacity-90 focus:outline-none",
+        "group inline-flex items-center gap-2.5 transition-opacity hover:opacity-90 focus:outline-none",
         className
       )}
       aria-label="RANGE — Homepage"
@@ -33,16 +33,16 @@ export function Logo({ className, showMonogram = true, size = "md" }: LogoProps)
       {showMonogram && (
         <span
           className={cn(
-            "relative flex items-center justify-center rounded border border-range-border bg-range-obsidian text-range-lime transition-colors group-hover:border-range-lime/50",
+            "relative flex items-center justify-center rounded-md border border-[#E0D8CB] bg-[#F4EFE6] text-[#B35022] transition-colors group-hover:border-[#B35022]/40 shadow-xs",
             iconSizes[size]
           )}
         >
-          {/* Bespoke Geometric Monogram: Precision measurement range marks */}
+          {/* Geometric Precision measurement range marks */}
           <svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
             className="w-3/4 h-3/4"
@@ -58,11 +58,11 @@ export function Logo({ className, showMonogram = true, size = "md" }: LogoProps)
       )}
       <span
         className={cn(
-          "font-display font-extrabold text-range-ivory uppercase select-none",
+          "font-serif font-bold text-[#1C1917] tracking-tight select-none",
           sizeClasses[size]
         )}
       >
-        RANGE
+        Range
       </span>
     </Link>
   );

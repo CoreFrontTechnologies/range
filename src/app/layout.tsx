@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -8,6 +8,13 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  style: ["normal", "italic"],
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rangeconsulting.com";
@@ -96,16 +103,16 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} bg-range-charcoal`}>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable} bg-[#FAF7F2]`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-range-charcoal text-range-ivory antialiased selection:bg-range-lime selection:text-range-charcoal">
+      <body className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1C1917] antialiased selection:bg-[#B35022] selection:text-white">
         <Header />
-        <main className="flex-1 pt-[72px]">{children}</main>
+        <main className="flex-1 pt-[76px]">{children}</main>
         <Footer />
       </body>
     </html>

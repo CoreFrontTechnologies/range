@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -25,7 +25,7 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 15);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -40,10 +40,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-range-charcoal/90 backdrop-blur-md border-b border-range-border shadow-lg py-3.5"
-          : "bg-transparent py-5"
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b",
+        // Crucial fix: Mobile is NEVER transparent!
+        "bg-[#FAF7F2]/95 backdrop-blur-md border-[#E5DDD0] shadow-xs",
+        isScrolled ? "py-3" : "py-3.5 lg:py-4.5"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,15 +60,15 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "text-xs font-mono uppercase tracking-wider transition-colors py-1 relative",
+                    "text-xs font-medium tracking-wide transition-colors py-1 relative",
                     isActive
-                      ? "text-range-lime font-semibold"
-                      : "text-range-ivory-dim hover:text-range-lime"
+                      ? "text-[#B35022] font-semibold"
+                      : "text-[#57534E] hover:text-[#B35022]"
                   )}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-range-lime rounded-full" />
+                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#B35022] rounded-full" />
                   )}
                 </Link>
               );
@@ -76,7 +76,7 @@ export function Header() {
           </nav>
 
           {/* Desktop Primary CTA */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
             <Button
               href="/contact"
               variant="primary"
@@ -92,7 +92,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded text-range-ivory hover:text-range-lime hover:bg-range-surface border border-range-border"
+              className="p-2 rounded-lg text-[#1C1917] hover:text-[#B35022] hover:bg-[#F3EDE2] border border-[#E5DDD0] bg-white transition-colors"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -106,9 +106,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer with opaque visible background */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[60px] bg-range-charcoal/98 border-b border-range-border shadow-2xl backdrop-blur-xl animate-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden fixed inset-x-0 top-[61px] bg-[#FAF7F2] border-b border-[#E5DDD0] shadow-xl backdrop-blur-xl animate-in slide-in-from-top-2 duration-200 z-50">
           <div className="max-w-7xl mx-auto px-5 py-6 space-y-4">
             <nav className="space-y-1">
               {navLinks.map((link) => {
@@ -118,10 +118,10 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "flex items-center justify-between py-3 px-3 rounded text-sm font-mono uppercase tracking-wider transition-colors",
+                      "flex items-center justify-between py-3 px-3.5 rounded-lg text-sm font-medium transition-colors",
                       isActive
-                        ? "bg-range-surface text-range-lime font-bold border-l-2 border-range-lime"
-                        : "text-range-ivory hover:bg-range-surface hover:text-range-lime"
+                        ? "bg-[#F3EDE2] text-[#B35022] font-bold border-l-2 border-[#B35022]"
+                        : "text-[#1C1917] hover:bg-[#F3EDE2] hover:text-[#B35022]"
                     )}
                   >
                     <span>{link.name}</span>
@@ -131,7 +131,7 @@ export function Header() {
               })}
             </nav>
 
-            <div className="pt-4 border-t border-range-border">
+            <div className="pt-3 border-t border-[#E5DDD0]">
               <Button
                 href="/contact"
                 variant="primary"

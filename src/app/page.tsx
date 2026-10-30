@@ -14,20 +14,10 @@ import { illustrativeCaseStudy } from "@/data/caseStudy";
 import { formatCurrency, formatPercent, formatNumber } from "@/lib/utils";
 import {
   ArrowRight,
-  ArrowUpRight,
-  CheckCircle2,
-  AlertCircle,
   TrendingUp,
-  Compass,
-  Users,
   Building2,
-  Briefcase,
-  Layers,
+  Users,
   Scale,
-  Search,
-  Filter,
-  BarChart,
-  ShieldAlert,
   Clock,
 } from "lucide-react";
 
@@ -74,46 +64,48 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="flex flex-col gap-24 lg:gap-32 pb-20">
+    <div className="flex flex-col gap-20 lg:gap-28 pb-20 bg-[#FAF7F2]">
       {/* =========================================================================
           SECTION 1: HERO
           ========================================================================= */}
-      <section className="relative pt-12 lg:pt-20 overflow-hidden">
-        {/* Subtle background ambient grid */}
-        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-40" />
-        <div className="absolute top-0 right-1/4 -z-10 h-96 w-96 rounded-full bg-range-lime/5 blur-3xl pointer-events-none" />
+      <section className="relative pt-8 sm:pt-12 lg:pt-16 overflow-hidden">
+        {/* Mailwright subtle notebook grid */}
+        <div className="absolute inset-0 bg-grid-subtle pointer-events-none opacity-60" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Hero Narrative (7 cols) */}
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 items-center">
+            {/* Left Hero Narrative (6 cols) */}
+            <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2">
                 <Badge variant="lime" size="md">
                   Performance Marketing Practice
                 </Badge>
-                <span className="text-xs font-mono text-range-muted">
+                <span className="text-xs font-mono text-[#78716C]">
                   Nxtfluencez LLC
                 </span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-range-ivory leading-[1.1] text-balance">
-                Make Every Marketing Decision <span className="text-range-lime">Defensible</span>.
+              {/* Mailwright signature serif headline */}
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1C1917] leading-[1.12] text-balance">
+                Make Every Marketing Decision <span className="text-[#B35022]">Defensible</span>.
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-range-ivory-dim leading-relaxed max-w-2xl text-balance">
+              <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl text-balance">
                 Range connects paid media architecture, landing-page conversion, attribution and sales qualification into a single, accountable business system.
               </p>
 
-              <div className="p-4 rounded-lg border border-range-border bg-range-obsidian/70 backdrop-blur-sm max-w-xl">
-                <span className="text-[11px] font-mono text-range-lime uppercase tracking-widest block font-bold mb-1">
+              {/* Central Axiom Card */}
+              <div className="p-4 sm:p-5 rounded-2xl border border-[#E5DDD0] bg-white shadow-xs max-w-lg">
+                <span className="text-[11px] font-mono text-[#B35022] uppercase tracking-wider block font-bold mb-1">
                   Central Axiom
                 </span>
-                <p className="text-xs sm:text-sm text-range-ivory font-mono">
+                <p className="font-serif italic text-sm sm:text-base text-[#1C1917]">
                   "Understand what is being measured before increasing what is being spent."
                 </p>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              {/* CTAs (Mailwright pill buttons) */}
+              <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
                 <Button
                   href="/contact"
                   variant="primary"
@@ -132,24 +124,24 @@ export default function HomePage() {
               </div>
 
               {/* Trust & Boundary Micro-Points */}
-              <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-range-border text-xs text-range-muted font-mono">
+              <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-[#E5DDD0] text-xs font-mono text-[#78716C]">
                 <div>
-                  <span className="text-range-ivory font-bold block">No Vanity ROAS</span>
-                  <span>Grounded in unit economics</span>
+                  <span className="text-[#1C1917] font-bold block font-sans">No Vanity ROAS</span>
+                  <span>Grounded in economics</span>
                 </div>
                 <div>
-                  <span className="text-range-ivory font-bold block">First-Party Telemetry</span>
+                  <span className="text-[#1C1917] font-bold block font-sans">First-Party Telemetry</span>
                   <span>Server-side verification</span>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <span className="text-range-ivory font-bold block">Objective Criteria</span>
+                  <span className="text-[#1C1917] font-bold block font-sans">Objective Criteria</span>
                   <span>Co-signed with sales</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Hero Visualization (5 cols) */}
-            <div className="lg:col-span-5">
+            {/* Right Hero Visualization (6 cols — perfectly fitted, stable, zero overflow) */}
+            <div className="lg:col-span-6 w-full">
               <HeroFunnelVisual />
             </div>
           </div>
@@ -160,15 +152,15 @@ export default function HomePage() {
           SECTION 2: POSITIONING & PHILOSOPHY
           ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="rounded-2xl border border-range-border bg-range-obsidian p-8 lg:p-12">
+        <div className="rounded-3xl border border-[#E5DDD0] bg-white p-8 lg:p-12 shadow-subtle-card">
           <div className="max-w-3xl mb-10">
             <Badge variant="lime" size="sm" className="mb-3">
               Strategic Positioning
             </Badge>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">
               We Are Not an Advertising Agency. We Are a Revenue Diagnostics Practice.
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-range-ivory-dim leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg text-[#57534E] leading-relaxed">
               Traditional agencies are incentivized to increase ad spend and celebrate clicks. Range operates at the intersection of media economics, operational qualification, and enterprise pipeline.
             </p>
           </div>
@@ -185,10 +177,10 @@ export default function HomePage() {
           <Badge variant="lime" size="sm" className="mb-3">
             Target Stakeholders
           </Badge>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">
             Engineered for Decision-Makers Who Value Defensibility
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-range-ivory-dim">
+          <p className="mt-3 text-sm sm:text-base text-[#57534E]">
             Whether managing media accounts, evaluating enterprise capital allocation, or leading sales execution, Range provides the clarity needed to scale with confidence.
           </p>
         </div>
@@ -199,38 +191,38 @@ export default function HomePage() {
             return (
               <div
                 key={idx}
-                className="rounded-xl border border-range-border bg-range-surface p-7 hover:border-range-lime/40 transition-colors flex flex-col justify-between"
+                className="rounded-2xl border border-[#E5DDD0] bg-white p-7 sm:p-8 hover:border-[#B35022]/40 transition-colors flex flex-col justify-between shadow-subtle-card"
               >
                 <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-range-obsidian border border-range-border text-range-lime">
+                  <div className="flex items-center gap-3.5 mb-5">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] text-[#B35022]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg font-bold text-range-ivory">
+                      <h3 className="font-serif text-xl font-bold text-[#1C1917]">
                         {persona.title}
                       </h3>
-                      <span className="text-xs font-mono text-range-muted">
+                      <span className="text-xs font-mono text-[#78716C]">
                         {persona.role}
                       </span>
                     </div>
                   </div>
 
-                  <div className="space-y-3 text-xs sm:text-sm">
+                  <div className="space-y-3.5 text-xs sm:text-sm">
                     <div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-amber-300/90 block mb-1">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-amber-800 font-bold block mb-1">
                         The Operational Challenge:
                       </span>
-                      <p className="text-range-ivory-dim leading-relaxed">
+                      <p className="text-[#57534E] leading-relaxed">
                         {persona.challenge}
                       </p>
                     </div>
 
                     <div className="pt-2">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-range-lime block mb-1">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#B35022] font-bold block mb-1">
                         Range Diagnostic Resolution:
                       </span>
-                      <p className="text-range-ivory leading-relaxed font-medium">
+                      <p className="text-[#1C1917] leading-relaxed font-medium">
                         {persona.rangeResolution}
                       </p>
                     </div>
@@ -251,14 +243,14 @@ export default function HomePage() {
             <Badge variant="lime" size="sm" className="mb-3">
               Core Capabilities
             </Badge>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">
               Six Interconnected Practice Areas
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-range-ivory-dim">
+            <p className="mt-2 text-sm sm:text-base text-[#57534E]">
               Each discipline addresses an explicit operational friction point in the customer acquisition chain.
             </p>
           </div>
-          <Button href="/services" variant="outline" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+          <Button href="/services" variant="secondary" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
             View All Services
           </Button>
         </div>
@@ -267,43 +259,43 @@ export default function HomePage() {
           {servicesData.map((service) => (
             <div
               key={service.slug}
-              className="group rounded-xl border border-range-border bg-range-obsidian p-6 hover:border-range-lime/50 transition-all duration-200 flex flex-col justify-between"
+              className="group rounded-2xl border border-[#E5DDD0] bg-white p-7 hover:border-[#B35022]/50 transition-all duration-200 flex flex-col justify-between shadow-subtle-card hover:shadow-elevated-card"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs text-range-lime font-bold">
+                  <span className="font-mono text-xs text-[#B35022] font-bold">
                     {service.number}
                   </span>
-                  <span className="font-mono text-[10px] uppercase text-range-muted border border-range-border px-2 py-0.5 rounded">
+                  <span className="font-mono text-[10px] uppercase text-[#78716C] border border-[#E0D8CB] bg-[#FAF7F2] px-2 py-0.5 rounded-full">
                     Practice
                   </span>
                 </div>
 
-                <h3 className="font-display text-lg font-bold text-range-ivory group-hover:text-range-lime transition-colors">
+                <h3 className="font-serif text-xl font-bold text-[#1C1917] group-hover:text-[#B35022] transition-colors">
                   {service.title}
                 </h3>
 
-                <p className="mt-2 text-xs sm:text-sm text-range-ivory-dim leading-relaxed">
+                <p className="mt-2.5 text-xs sm:text-sm text-[#57534E] leading-relaxed">
                   {service.summary}
                 </p>
 
-                <div className="mt-4 pt-4 border-t border-range-border/50">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-range-muted block mb-1">
+                <div className="mt-4 pt-4 border-t border-[#E5DDD0]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#78716C] font-bold block mb-1">
                     Business Relevance:
                   </span>
-                  <p className="text-xs text-range-ivory-dim italic leading-snug">
+                  <p className="text-xs text-[#57534E] font-serif italic leading-snug">
                     "{service.businessRelevance}"
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-range-border flex items-center justify-between">
+              <div className="mt-6 pt-4 border-t border-[#E5DDD0] flex items-center justify-between">
                 <Link
                   href={`/services/${service.slug}`}
-                  className="text-xs font-mono font-medium text-range-ivory hover:text-range-lime inline-flex items-center gap-1.5 transition-colors"
+                  className="text-xs font-semibold text-[#1C1917] group-hover:text-[#B35022] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Detailed Scope</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-range-lime" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#B35022]" />
                 </Link>
               </div>
             </div>
@@ -315,47 +307,47 @@ export default function HomePage() {
           SECTION 5: THE PROBLEM
           ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="rounded-2xl border border-range-border bg-range-surface p-8 lg:p-12 relative overflow-hidden">
+        <div className="rounded-3xl border border-[#E5DDD0] bg-white p-8 lg:p-12 relative overflow-hidden shadow-subtle-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
               <Badge variant="warning" size="sm">
                 Systemic Market Failure
               </Badge>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight leading-tight">
                 Spend, Forms and Sales Are Three Different Counts
               </h2>
-              <p className="text-sm sm:text-base text-range-ivory-dim leading-relaxed">
+              <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
                 When marketing agencies report "leads," they typically mean digital form submissions. When sales reps report "leads," they mean high-probability commercial buyers. When finance looks at the ledger, they see cash outflows that haven't produced cash returns.
               </p>
-              <p className="text-sm sm:text-base text-range-ivory-dim leading-relaxed">
+              <p className="text-sm sm:text-base text-[#57534E] leading-relaxed">
                 Without writing the qualification rule first, scaling advertising budget simply scales the speed at which your sales team becomes demoralized filtering spam.
               </p>
               <div className="pt-2">
-                <Button href="/insights/cost-per-submission-is-not-a-cost-per-sale" variant="outline" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+                <Button href="/insights/cost-per-submission-is-not-a-cost-per-sale" variant="secondary" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
                   Read the Analysis: Cost Per Submission vs Cost Per Sale
                 </Button>
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-xl border border-range-border bg-range-obsidian p-6 space-y-4">
-              <span className="text-xs font-mono uppercase tracking-wider text-range-lime font-bold block">
+            <div className="lg:col-span-5 rounded-2xl border border-[#E5DDD0] bg-[#FAF7F2] p-6 space-y-4">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#B35022] font-bold block">
                 The Disconnect Multiplier
               </span>
               <div className="space-y-3 text-xs font-mono">
-                <div className="p-3 rounded bg-range-surface border border-range-border">
-                  <span className="text-range-muted block">Platform View (Google/Meta):</span>
-                  <span className="text-range-ivory font-bold text-sm">600 Form Submissions ($30 CPL)</span>
+                <div className="p-3.5 rounded-xl bg-white border border-[#E5DDD0]">
+                  <span className="text-[#78716C] block">Platform View (Google/Meta):</span>
+                  <span className="text-[#1C1917] font-bold text-sm">600 Form Submissions ($30 CPL)</span>
                 </div>
-                <div className="p-3 rounded bg-range-surface border border-range-border">
-                  <span className="text-range-muted block">Sales Operational Reality:</span>
-                  <span className="text-amber-300 font-bold text-sm">90 Verified Leads (15% Acceptance)</span>
+                <div className="p-3.5 rounded-xl bg-white border border-[#E5DDD0]">
+                  <span className="text-[#78716C] block">Sales Operational Reality:</span>
+                  <span className="text-amber-800 font-bold text-sm">90 Verified Leads (15% Acceptance)</span>
                 </div>
-                <div className="p-3 rounded bg-range-surface border border-range-lime/40">
-                  <span className="text-range-lime block">True Media Cost Per Opportunity:</span>
-                  <span className="text-range-lime font-bold text-sm">$200.00 / Qualified Inquiry</span>
+                <div className="p-3.5 rounded-xl bg-white border border-[#B35022]/40">
+                  <span className="text-[#B35022] block font-bold">True Media Cost Per Opportunity:</span>
+                  <span className="text-[#B35022] font-bold text-sm">$200.00 / Qualified Inquiry</span>
                 </div>
               </div>
-              <p className="text-[11px] text-range-muted leading-tight">
+              <p className="text-[11px] text-[#78716C] leading-tight">
                 *The true cost to produce an accepted opportunity is 6.6x higher than the headline platform CPL.
               </p>
             </div>
@@ -371,10 +363,10 @@ export default function HomePage() {
           <Badge variant="lime" size="sm" className="mb-3">
             Operating Framework
           </Badge>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">
             Our Four-Step Methodological Discipline
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-range-ivory-dim">
+          <p className="mt-3 text-sm sm:text-base text-[#57534E]">
             We do not guess, speculate, or apply generic agency templates. We execute a structured, evidence-based diagnostic framework.
           </p>
         </div>
@@ -386,16 +378,16 @@ export default function HomePage() {
           SECTION 7: ILLUSTRATIVE CASE STUDY
           ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="rounded-2xl border border-range-border bg-range-obsidian p-8 lg:p-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 border-b border-range-border pb-6">
+        <div className="rounded-3xl border border-[#E5DDD0] bg-white p-8 lg:p-12 shadow-subtle-card">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 border-b border-[#E5DDD0] pb-6">
             <div className="max-w-2xl">
               <Badge variant="warning" size="sm" className="mb-2.5">
                 Analytical Demonstration
               </Badge>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-range-ivory">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
                 {illustrativeCaseStudy.title}
               </h2>
-              <p className="text-xs sm:text-sm text-range-muted mt-1 italic">
+              <p className="text-xs sm:text-sm text-[#78716C] mt-1 italic font-serif">
                 {illustrativeCaseStudy.disclaimer}
               </p>
             </div>
@@ -405,29 +397,29 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-            <div className="rounded border border-range-border bg-range-surface p-4">
-              <span className="text-[11px] font-mono text-range-muted uppercase block">Media Spend</span>
-              <span className="font-display text-2xl font-bold text-range-ivory">{formatCurrency(illustrativeCaseStudy.parameters.mediaSpend)}</span>
-              <span className="text-[10px] text-range-muted block mt-1">Excludes agency retainers</span>
+            <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
+              <span className="text-[11px] font-mono text-[#78716C] uppercase block font-bold">Media Spend</span>
+              <span className="font-serif text-2xl font-bold text-[#1C1917]">{formatCurrency(illustrativeCaseStudy.parameters.mediaSpend)}</span>
+              <span className="text-[10px] text-[#78716C] block mt-1">Excludes agency retainers</span>
             </div>
-            <div className="rounded border border-range-border bg-range-surface p-4">
-              <span className="text-[11px] font-mono text-range-muted uppercase block">Form Fills</span>
-              <span className="font-display text-2xl font-bold text-range-ivory">{formatNumber(illustrativeCaseStudy.parameters.formSubmissions)}</span>
-              <span className="text-[10px] text-range-muted block mt-1">Blended $30.00 Cost/Fill</span>
+            <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
+              <span className="text-[11px] font-mono text-[#78716C] uppercase block font-bold">Form Fills</span>
+              <span className="font-serif text-2xl font-bold text-[#1C1917]">{formatNumber(illustrativeCaseStudy.parameters.formSubmissions)}</span>
+              <span className="text-[10px] text-[#78716C] block mt-1">Blended $30.00 Cost/Fill</span>
             </div>
-            <div className="rounded border border-range-border bg-range-surface p-4">
-              <span className="text-[11px] font-mono text-range-muted uppercase block">Qualified Leads</span>
-              <span className="font-display text-2xl font-bold text-range-lime">{formatNumber(illustrativeCaseStudy.parameters.qualifiedLeads)}</span>
-              <span className="text-[10px] text-range-lime block mt-1">15% Qualification Rate</span>
+            <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
+              <span className="text-[11px] font-mono text-[#B35022] uppercase block font-bold">Qualified Leads</span>
+              <span className="font-serif text-2xl font-bold text-[#B35022]">{formatNumber(illustrativeCaseStudy.parameters.qualifiedLeads)}</span>
+              <span className="text-[10px] text-[#B35022] block mt-1 font-medium">15% Qualification Rate</span>
             </div>
-            <div className="rounded border border-range-lime/30 bg-range-surface p-4">
-              <span className="text-[11px] font-mono text-range-lime uppercase block">Media Cost / Qual</span>
-              <span className="font-display text-2xl font-bold text-range-lime">{formatCurrency(illustrativeCaseStudy.parameters.mediaCostPerQualifiedLead)}</span>
-              <span className="text-[10px] text-range-muted block mt-1">$18k ÷ 90 leads</span>
+            <div className="rounded-xl border border-[#B35022]/40 bg-[#FAF7F2] p-4">
+              <span className="text-[11px] font-mono text-[#B35022] uppercase block font-bold">Media Cost / Qual</span>
+              <span className="font-serif text-2xl font-bold text-[#B35022]">{formatCurrency(illustrativeCaseStudy.parameters.mediaCostPerQualifiedLead)}</span>
+              <span className="text-[10px] text-[#78716C] block mt-1">$18k ÷ 90 leads</span>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-range-ivory-dim leading-relaxed max-w-3xl">
+          <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed max-w-3xl">
             This dataset demonstrates how Range analyzes acquisition efficiency. The $30 headline cost is merely an interaction fee; the true media cost to create a qualified opportunity was $200. Agency fees are excluded, and no fake closed revenue or ROAS is claimed.
           </p>
         </div>
@@ -442,14 +434,14 @@ export default function HomePage() {
             <Badge variant="lime" size="sm" className="mb-3">
               Market Application
             </Badge>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">
               Applicable Commercial Models
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-range-ivory-dim">
+            <p className="mt-2 text-sm sm:text-base text-[#57534E]">
               Intended commercial sectors where Range's measurement discipline delivers substantial clarity. (Presented as use cases, not claims of prior client projects).
             </p>
           </div>
-          <Button href="/industries" variant="outline" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+          <Button href="/industries" variant="secondary" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
             Explore All Use Cases
           </Button>
         </div>
@@ -458,25 +450,25 @@ export default function HomePage() {
           {industriesData.map((ind) => (
             <div
               key={ind.slug}
-              className="rounded-xl border border-range-border bg-range-surface p-6 flex flex-col justify-between hover:border-range-lime/40 transition-colors"
+              className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-7 flex flex-col justify-between hover:border-[#B35022]/40 transition-colors shadow-subtle-card"
             >
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-range-lime block mb-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#B35022] block mb-2 font-bold">
                   {ind.badge}
                 </span>
-                <h3 className="font-display text-lg font-bold text-range-ivory mb-2">
+                <h3 className="font-serif text-xl font-bold text-[#1C1917] mb-2">
                   {ind.name}
                 </h3>
-                <p className="text-xs text-range-ivory-dim leading-relaxed mb-4">
+                <p className="text-xs text-[#57534E] leading-relaxed mb-4">
                   {ind.subtitle}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-range-border/60">
-                <span className="font-mono text-[10px] uppercase text-range-muted block mb-1">
+              <div className="pt-4 border-t border-[#E5DDD0]">
+                <span className="font-mono text-[10px] uppercase text-[#78716C] block mb-1 font-bold">
                   Core Focus:
                 </span>
-                <p className="text-[11px] text-range-ivory font-medium leading-snug">
+                <p className="text-[11px] text-[#1C1917] font-medium leading-snug">
                   {ind.exampleApplication}
                 </p>
               </div>
@@ -494,14 +486,14 @@ export default function HomePage() {
             <Badge variant="lime" size="sm" className="mb-3">
               Intellectual Capital
             </Badge>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory">
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">
               Educational Perspectives on Acquisition Economics
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-range-ivory-dim">
+            <p className="mt-2 text-sm sm:text-base text-[#57534E]">
               Substantial, rigorous essays deconstructing common marketing fallacies.
             </p>
           </div>
-          <Button href="/insights" variant="outline" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+          <Button href="/insights" variant="secondary" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
             All Insights
           </Button>
         </div>
@@ -510,35 +502,35 @@ export default function HomePage() {
           {insightsData.map((article) => (
             <article
               key={article.slug}
-              className="rounded-xl border border-range-border bg-range-obsidian p-7 flex flex-col justify-between hover:border-range-lime/50 transition-colors group"
+              className="rounded-2xl border border-[#E5DDD0] bg-white p-7 sm:p-8 flex flex-col justify-between hover:border-[#B35022]/50 transition-colors group shadow-subtle-card hover:shadow-elevated-card"
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-mono text-range-muted mb-3">
-                  <span className="text-range-lime">{article.category}</span>
+                <div className="flex items-center justify-between text-xs font-mono text-[#78716C] mb-3">
+                  <span className="text-[#B35022] font-bold">{article.category}</span>
                   <span className="flex items-center gap-1.5">
                     <Clock className="h-3 w-3" />
                     {article.readingTimeMinutes} min read
                   </span>
                 </div>
 
-                <h3 className="font-display text-xl font-bold text-range-ivory group-hover:text-range-lime transition-colors">
+                <h3 className="font-serif text-2xl font-bold text-[#1C1917] group-hover:text-[#B35022] transition-colors leading-snug">
                   <Link href={`/insights/${article.slug}`}>
                     {article.title}
                   </Link>
                 </h3>
 
-                <p className="mt-3 text-xs sm:text-sm text-range-ivory-dim leading-relaxed">
+                <p className="mt-3 text-xs sm:text-sm text-[#57534E] leading-relaxed">
                   {article.summary}
                 </p>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-range-border flex items-center justify-between">
-                <span className="font-mono text-xs text-range-muted">
+              <div className="mt-6 pt-5 border-t border-[#E5DDD0] flex items-center justify-between">
+                <span className="font-mono text-xs text-[#78716C]">
                   Published: {article.publishedDate}
                 </span>
                 <Link
                   href={`/insights/${article.slug}`}
-                  className="text-xs font-mono text-range-lime group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 font-semibold"
+                  className="text-xs font-semibold text-[#B35022] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -557,10 +549,10 @@ export default function HomePage() {
           <Badge variant="lime" size="sm" className="mb-3">
             Commercial Standards
           </Badge>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-range-ivory">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] tracking-tight">
             Frequently Answered Questions
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-range-ivory-dim">
+          <p className="mt-3 text-sm sm:text-base text-[#57534E]">
             Transparent answers regarding Range's operations, philosophy, and boundaries.
           </p>
         </div>
@@ -574,7 +566,7 @@ export default function HomePage() {
         />
 
         <div className="mt-8 text-center">
-          <Button href="/faq" variant="outline" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
+          <Button href="/faq" variant="secondary" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />}>
             View Complete FAQ Directory
           </Button>
         </div>
@@ -584,19 +576,17 @@ export default function HomePage() {
           SECTION 11: FINAL CONVERSION CTA
           ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="rounded-2xl border border-range-lime/30 bg-range-obsidian p-8 sm:p-12 lg:p-16 relative overflow-hidden text-center shadow-lime-glow/20">
-          <div className="absolute top-0 right-0 -z-10 h-72 w-72 rounded-full bg-range-lime/10 blur-3xl" />
-          
+        <div className="rounded-3xl border border-[#E5DDD0] bg-white p-8 sm:p-12 lg:p-16 relative overflow-hidden text-center shadow-subtle-card">
           <div className="max-w-3xl mx-auto space-y-6">
             <Badge variant="lime" size="md">
               Engagement Readiness
             </Badge>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-range-ivory tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1C1917] tracking-tight">
               Before the Next Budget Increase, Define What Success Means.
             </h2>
 
-            <p className="text-base sm:text-lg text-range-ivory-dim leading-relaxed">
+            <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-2xl mx-auto">
               If your business operates paid advertising and seeks a defensible connection between media expenditure, qualified pipeline, and unit economics, let us evaluate your current architecture.
             </p>
 
@@ -618,7 +608,7 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <p className="text-xs text-range-muted font-mono pt-4">
+            <p className="text-xs text-[#78716C] font-mono pt-4">
               Range is a brand of Nxtfluencez LLC • Registered in Delaware, United States
             </p>
           </div>

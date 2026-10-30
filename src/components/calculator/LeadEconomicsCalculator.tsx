@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { formatCurrency, formatPercent, formatNumber } from "@/lib/utils";
-import { Calculator, AlertCircle, Info, ArrowRight, RotateCcw } from "lucide-react";
+import { Calculator, AlertCircle, Info, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
@@ -32,23 +32,23 @@ export function LeadEconomicsCalculator() {
   };
 
   return (
-    <div className="rounded-lg border border-range-border bg-range-obsidian/90 p-6 md:p-8 shadow-subtle-card backdrop-blur-sm">
-      <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-range-border pb-6">
+    <div className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-8 lg:p-10 shadow-subtle-card">
+      <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5DDD0] pb-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <Badge variant="lime" size="sm">Interactive Modeling Tool</Badge>
-            <span className="text-xs text-range-muted font-mono">v1.2</span>
+            <span className="text-xs text-[#78716C] font-mono">v1.2</span>
           </div>
-          <h3 className="font-display text-xl md:text-2xl font-bold text-range-ivory flex items-center gap-2.5">
-            <Calculator className="h-6 w-6 text-range-lime" aria-hidden="true" />
+          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] flex items-center gap-2.5">
+            <Calculator className="h-6 w-6 text-[#B35022]" aria-hidden="true" />
             Lead Economics & Qualification Calculator
           </h3>
-          <p className="text-sm text-range-ivory-dim mt-1 max-w-2xl">
+          <p className="text-sm text-[#57534E] mt-1 max-w-2xl">
             Model the critical divergence between platform-reported form submissions, qualified leads, and fully loaded acquisition economics.
           </p>
         </div>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={handleReset}
           leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
@@ -61,16 +61,16 @@ export function LeadEconomicsCalculator() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Input Parameters */}
         <div className="lg:col-span-5 space-y-5">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-range-muted">
+          <h4 className="text-xs font-mono uppercase tracking-wider text-[#78716C] font-bold">
             1. Commercial Inputs
           </h4>
 
           <div>
-            <label htmlFor="ad-spend-input" className="block text-xs font-medium text-range-ivory mb-1.5">
+            <label htmlFor="ad-spend-input" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
               Direct Advertising Media Spend (USD)
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-range-muted font-mono text-sm">$</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#78716C] font-mono text-sm">$</span>
               <input
                 id="ad-spend-input"
                 type="number"
@@ -78,15 +78,15 @@ export function LeadEconomicsCalculator() {
                 step="500"
                 value={adSpend}
                 onChange={(e) => setAdSpend(e.target.value)}
-                className="w-full rounded border border-range-border bg-range-surface py-2.5 pl-8 pr-4 font-mono text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+                className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 pl-8 pr-4 font-mono text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
                 placeholder="15000"
               />
             </div>
-            <p className="text-[11px] text-range-muted mt-1">Excludes agency retainers and production fees.</p>
+            <p className="text-[11px] text-[#78716C] mt-1">Excludes agency retainers and production fees.</p>
           </div>
 
           <div>
-            <label htmlFor="submissions-input" className="block text-xs font-medium text-range-ivory mb-1.5">
+            <label htmlFor="submissions-input" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
               Total Raw Form Submissions (Leads Reported by Ads)
             </label>
             <input
@@ -95,14 +95,14 @@ export function LeadEconomicsCalculator() {
               min="1"
               value={submissions}
               onChange={(e) => setSubmissions(e.target.value)}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 font-mono text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 font-mono text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
               placeholder="500"
             />
-            <p className="text-[11px] text-range-muted mt-1">Total digital form fills recorded across landing pages.</p>
+            <p className="text-[11px] text-[#78716C] mt-1">Total digital form fills recorded across landing pages.</p>
           </div>
 
           <div>
-            <label htmlFor="qualified-input" className="block text-xs font-medium text-range-ivory mb-1.5">
+            <label htmlFor="qualified-input" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
               Verified Qualified Inquiries (Accepted by Sales)
             </label>
             <input
@@ -112,18 +112,18 @@ export function LeadEconomicsCalculator() {
               max={submissions || undefined}
               value={qualifiedLeads}
               onChange={(e) => setQualifiedLeads(e.target.value)}
-              className="w-full rounded border border-range-border bg-range-surface py-2.5 px-3.5 font-mono text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+              className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 px-3.5 font-mono text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
               placeholder="75"
             />
-            <p className="text-[11px] text-range-muted mt-1">Inquiries meeting written firmographic, budget, and authority rules.</p>
+            <p className="text-[11px] text-[#78716C] mt-1">Inquiries meeting written firmographic, budget, and authority rules.</p>
           </div>
 
           <div>
-            <label htmlFor="agency-fees-input" className="block text-xs font-medium text-range-ivory mb-1.5">
+            <label htmlFor="agency-fees-input" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
               Agency & Management Fees (Optional, USD)
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-range-muted font-mono text-sm">$</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#78716C] font-mono text-sm">$</span>
               <input
                 id="agency-fees-input"
                 type="number"
@@ -131,93 +131,93 @@ export function LeadEconomicsCalculator() {
                 step="250"
                 value={agencyFees}
                 onChange={(e) => setAgencyFees(e.target.value)}
-                className="w-full rounded border border-range-border bg-range-surface py-2.5 pl-8 pr-4 font-mono text-sm text-range-ivory focus:border-range-lime focus:outline-none focus:ring-1 focus:ring-range-lime"
+                className="w-full rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] py-2.5 pl-8 pr-4 font-mono text-sm text-[#1C1917] focus:border-[#B35022] focus:outline-none focus:ring-1 focus:ring-[#B35022]"
                 placeholder="5000"
               />
             </div>
-            <p className="text-[11px] text-range-muted mt-1">Management retainers, tech tooling, or creative overhead.</p>
+            <p className="text-[11px] text-[#78716C] mt-1">Management retainers, tech tooling, or creative overhead.</p>
           </div>
         </div>
 
         {/* Calculated Results */}
         <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-range-muted mb-4">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-[#78716C] font-bold mb-4">
               2. Unit Economics Diagnostics
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Cost Per Submission */}
-              <div className="rounded border border-range-border bg-range-surface/70 p-4">
-                <span className="text-xs text-range-muted block font-mono">Platform Cost Per Submission</span>
+              <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4.5">
+                <span className="text-xs text-[#78716C] block font-mono font-bold">Platform Cost Per Submission</span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-display text-2xl lg:text-3xl font-bold text-range-ivory">
+                  <span className="font-serif text-2xl lg:text-3xl font-bold text-[#1C1917]">
                     {formatCurrency(costPerSubmission)}
                   </span>
-                  <span className="text-xs text-range-muted font-mono">/ fill</span>
+                  <span className="text-xs text-[#78716C] font-mono">/ fill</span>
                 </div>
-                <p className="text-[11px] text-range-muted mt-2">
+                <p className="text-[11px] text-[#78716C] mt-2">
                   Calculated as: {formatCurrency(numSpend)} ÷ {formatNumber(numSubmissions)}
                 </p>
               </div>
 
               {/* Qualified-Lead Rate */}
-              <div className="rounded border border-range-border bg-range-surface/70 p-4">
-                <span className="text-xs text-range-muted block font-mono">Sales Acceptance Rate</span>
+              <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4.5">
+                <span className="text-xs text-[#78716C] block font-mono font-bold">Sales Acceptance Rate</span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className={`font-display text-2xl lg:text-3xl font-bold ${qualifiedLeadRate >= 0.25 ? "text-range-lime" : "text-amber-400"}`}>
+                  <span className={`font-serif text-2xl lg:text-3xl font-bold ${qualifiedLeadRate >= 0.25 ? "text-[#B35022]" : "text-amber-700"}`}>
                     {formatPercent(qualifiedLeadRate)}
                   </span>
-                  <span className="text-xs text-range-muted font-mono">qualified</span>
+                  <span className="text-xs text-[#78716C] font-mono">qualified</span>
                 </div>
-                <p className="text-[11px] text-range-muted mt-2">
+                <p className="text-[11px] text-[#78716C] mt-2">
                   {formatNumber(numQualified)} accepted out of {formatNumber(numSubmissions)} submissions
                 </p>
               </div>
 
               {/* Media Cost Per Qualified Lead */}
-              <div className="rounded border border-range-border bg-range-surface/70 p-4">
-                <span className="text-xs text-range-muted block font-mono">Media Cost Per Qualified Lead</span>
+              <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4.5">
+                <span className="text-xs text-[#78716C] block font-mono font-bold">Media Cost Per Qualified Lead</span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-display text-2xl lg:text-3xl font-bold text-range-ivory">
+                  <span className="font-serif text-2xl lg:text-3xl font-bold text-[#1C1917]">
                     {formatCurrency(mediaCostPerQualified)}
                   </span>
-                  <span className="text-xs text-range-muted font-mono">/ qualified</span>
+                  <span className="text-xs text-[#78716C] font-mono">/ qualified</span>
                 </div>
-                <p className="text-[11px] text-range-muted mt-2">
+                <p className="text-[11px] text-[#78716C] mt-2">
                   Excludes agency fees. True media cost to produce an accepted opportunity.
                 </p>
               </div>
 
               {/* Fully Loaded Cost Per Qualified Lead */}
-              <div className="rounded border border-range-lime/30 bg-range-surface p-4 relative overflow-hidden">
-                <div className="absolute top-0 right-0 bg-range-lime/20 text-range-lime font-mono text-[9px] px-2 py-0.5 rounded-bl uppercase">
+              <div className="rounded-xl border border-[#B35022]/40 bg-[#FAF7F2] p-4.5 relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-[#B35022] text-white font-mono text-[9px] px-2.5 py-0.5 rounded-bl font-bold uppercase">
                   Fully Loaded
                 </div>
-                <span className="text-xs text-range-lime block font-mono">Fully Loaded Cost Per Qualified Lead</span>
+                <span className="text-xs text-[#B35022] block font-mono font-bold">Fully Loaded Cost Per Qualified Lead</span>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="font-display text-2xl lg:text-3xl font-bold text-range-lime">
+                  <span className="font-serif text-2xl lg:text-3xl font-bold text-[#B35022]">
                     {formatCurrency(fullyLoadedCostPerQualified)}
                   </span>
-                  <span className="text-xs text-range-muted font-mono">/ qualified</span>
+                  <span className="text-xs text-[#78716C] font-mono">/ qualified</span>
                 </div>
-                <p className="text-[11px] text-range-ivory-dim mt-2">
-                  Includes {formatCurrency(numFees)} in management fees ({formatCurrency(fullyLoadedSpend)} total).
+                <p className="text-[11px] text-[#57534E] mt-2">
+                  Includes {formatCurrency(numFees)} in fees ({formatCurrency(fullyLoadedSpend)} total).
                 </p>
               </div>
             </div>
           </div>
 
           {/* Diagnostic Divergence Alert */}
-          <div className="rounded border border-range-border bg-range-surface/40 p-4 text-xs text-range-ivory-dim space-y-2">
-            <div className="flex items-center gap-2 font-medium text-range-ivory">
-              <Info className="h-4 w-4 text-range-lime shrink-0" />
+          <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4.5 text-xs text-[#44403C] space-y-2">
+            <div className="flex items-center gap-2 font-semibold text-[#1C1917]">
+              <Info className="h-4 w-4 text-[#B35022] shrink-0" />
               <span>Economic Divergence Summary</span>
             </div>
             <p className="leading-relaxed">
               While the advertising platform displays a cost per lead of{" "}
-              <strong className="text-range-ivory">{formatCurrency(costPerSubmission)}</strong>, your business is actually spending{" "}
-              <strong className="text-range-lime">{formatCurrency(fullyLoadedCostPerQualified)}</strong> in fully loaded capital for every inquiry your sales team can viably pursue.
+              <strong className="text-[#1C1917]">{formatCurrency(costPerSubmission)}</strong>, your business is actually spending{" "}
+              <strong className="text-[#B35022]">{formatCurrency(fullyLoadedCostPerQualified)}</strong> in fully loaded capital for every inquiry your sales team can viably pursue.
               {costPerSubmission > 0 && fullyLoadedCostPerQualified > costPerSubmission && (
                 <span> That is a <strong>{(fullyLoadedCostPerQualified / costPerSubmission).toFixed(1)}x multiple</strong> between reported metrics and commercial reality.</span>
               )}
@@ -225,10 +225,10 @@ export function LeadEconomicsCalculator() {
           </div>
 
           {/* Limitations and Disclaimers */}
-          <div className="flex items-start gap-2.5 text-[11px] text-range-muted border-t border-range-border pt-4">
-            <AlertCircle className="h-4 w-4 text-range-muted shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 text-[11px] text-[#78716C] border-t border-[#E5DDD0] pt-4">
+            <AlertCircle className="h-4 w-4 text-[#78716C] shrink-0 mt-0.5" />
             <p className="leading-normal">
-              <strong>Calculation Limitations:</strong> This model computes costs per inquiry milestone. It does not calculate closed revenue, sales close rates, customer lifetime value, or Return on Ad Spend (ROAS). Closed revenue requires verified sales cycle maturation and accounting cash receipts.
+              <strong>Calculation Limitations:</strong> This model computes costs per inquiry milestone. It does not calculate closed revenue, sales close rates, or ROAS. Closed revenue requires verified sales cycle maturation.
             </p>
           </div>
         </div>

@@ -8,71 +8,71 @@ export function CaseStudyFunnel() {
   const { parameters } = illustrativeCaseStudy;
 
   return (
-    <div className="rounded-xl border border-range-border bg-range-obsidian p-6 md:p-8">
+    <div className="rounded-2xl border border-[#E5DDD0] bg-white p-6 sm:p-8 lg:p-10 shadow-subtle-card">
       {/* Title & Disclaimer Header */}
-      <div className="border-b border-range-border pb-5 mb-6">
+      <div className="border-b border-[#E5DDD0] pb-5 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
           <Badge variant="warning" size="sm">
             Fictional Illustrative Scenario
           </Badge>
-          <span className="font-mono text-xs text-range-muted">
+          <span className="font-mono text-xs text-[#78716C]">
             Duration: {parameters.pilotLengthWeeks} Weeks • B2B Technical Advisory
           </span>
         </div>
-        <h3 className="font-display text-xl md:text-2xl font-bold text-range-ivory">
+        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
           Pilot Performance Telemetry & Conversion Funnel
         </h3>
-        <p className="text-xs md:text-sm text-range-muted mt-1">
+        <p className="text-xs sm:text-sm text-[#57534E] mt-1">
           Strictly bounded dataset illustrating the divergence between platform submission counts and sales-qualified inquiry economics.
         </p>
       </div>
 
       {/* KPI Metric Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="rounded border border-range-border bg-range-surface p-4">
-          <span className="text-[11px] font-mono text-range-muted block uppercase">
+        <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
+          <span className="text-[11px] font-mono text-[#78716C] block uppercase font-bold">
             Total Media Spend
           </span>
-          <div className="mt-1 font-display text-2xl font-bold text-range-ivory">
+          <div className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
             {formatCurrency(parameters.mediaSpend)}
           </div>
-          <span className="text-[10px] text-range-muted block mt-1">
+          <span className="text-[10px] text-[#78716C] block mt-1">
             Media only; agency fees excluded
           </span>
         </div>
 
-        <div className="rounded border border-range-border bg-range-surface p-4">
-          <span className="text-[11px] font-mono text-range-muted block uppercase">
+        <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-4">
+          <span className="text-[11px] font-mono text-[#78716C] block uppercase font-bold">
             Form Submissions
           </span>
-          <div className="mt-1 font-display text-2xl font-bold text-range-ivory">
+          <div className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
             {formatNumber(parameters.formSubmissions)}
           </div>
-          <span className="text-[10px] text-range-muted block mt-1">
+          <span className="text-[10px] text-[#78716C] block mt-1">
             Total digital form completions
           </span>
         </div>
 
-        <div className="rounded border border-range-border bg-range-surface p-4">
-          <span className="text-[11px] font-mono text-range-muted block uppercase">
+        <div className="rounded-xl border border-[#B35022]/30 bg-[#FAF7F2] p-4">
+          <span className="text-[11px] font-mono text-[#B35022] block uppercase font-bold">
             Qualified Leads (SALs)
           </span>
-          <div className="mt-1 font-display text-2xl font-bold text-range-lime">
+          <div className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#B35022]">
             {formatNumber(parameters.qualifiedLeads)}
           </div>
-          <span className="text-[10px] text-range-lime block mt-1 font-medium">
+          <span className="text-[10px] text-[#B35022] block mt-1 font-medium">
             15% Qualification Rate
           </span>
         </div>
 
-        <div className="rounded border border-range-lime/30 bg-range-surface p-4">
-          <span className="text-[11px] font-mono text-range-lime block uppercase">
+        <div className="rounded-xl border border-[#B35022]/40 bg-[#FAF7F2] p-4">
+          <span className="text-[11px] font-mono text-[#B35022] block uppercase font-bold">
             Media Cost / Qualified Lead
           </span>
-          <div className="mt-1 font-display text-2xl font-bold text-range-lime">
+          <div className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#B35022]">
             {formatCurrency(parameters.mediaCostPerQualifiedLead)}
           </div>
-          <span className="text-[10px] text-range-muted block mt-1">
+          <span className="text-[10px] text-[#78716C] block mt-1">
             Calculated as: $18,000 ÷ 90
           </span>
         </div>
@@ -80,18 +80,18 @@ export function CaseStudyFunnel() {
 
       {/* Funnel Step Visualization */}
       <div className="space-y-4 mb-8">
-        <h4 className="text-xs font-mono uppercase tracking-wider text-range-muted">
+        <h4 className="text-xs font-mono uppercase tracking-wider text-[#78716C] font-bold">
           Conversion Progression & Funnel Attenuation
         </h4>
 
         {/* Step 1: Form Submissions */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-range-ivory font-medium">1. Form Submissions (Reported Conversions)</span>
-            <span className="text-range-ivory-dim font-bold">{formatNumber(parameters.formSubmissions)} Submissions • {formatCurrency(parameters.costPerSubmission)} Cost/Sub</span>
+            <span className="text-[#1C1917] font-semibold">1. Form Submissions (Reported Conversions)</span>
+            <span className="text-[#57534E] font-bold">{formatNumber(parameters.formSubmissions)} Submissions • {formatCurrency(parameters.costPerSubmission)} Cost/Sub</span>
           </div>
-          <div className="h-6 w-full rounded bg-range-surface overflow-hidden border border-range-border">
-            <div className="h-full bg-range-muted/60 transition-all duration-500 flex items-center px-3 text-[11px] font-mono text-range-charcoal font-bold" style={{ width: "100%" }}>
+          <div className="h-6 w-full rounded-full bg-[#F3EDE2] overflow-hidden border border-[#E0D8CB]">
+            <div className="h-full bg-[#D6CABB] transition-all duration-500 flex items-center px-3 text-[11px] font-mono text-[#1C1917] font-bold" style={{ width: "100%" }}>
               100% of Form Interactions
             </div>
           </div>
@@ -100,11 +100,11 @@ export function CaseStudyFunnel() {
         {/* Step 2: Qualified Leads */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-range-lime font-medium">2. Qualified Inquiries (Meeting Written Rubric)</span>
-            <span className="text-range-lime font-bold">{formatNumber(parameters.qualifiedLeads)} Leads (15%) • {formatCurrency(parameters.mediaCostPerQualifiedLead)} Cost/Qual</span>
+            <span className="text-[#B35022] font-semibold">2. Qualified Inquiries (Meeting Written Rubric)</span>
+            <span className="text-[#B35022] font-bold">{formatNumber(parameters.qualifiedLeads)} Leads (15%) • {formatCurrency(parameters.mediaCostPerQualifiedLead)} Cost/Qual</span>
           </div>
-          <div className="h-6 w-full rounded bg-range-surface overflow-hidden border border-range-border">
-            <div className="h-full bg-range-lime transition-all duration-500 flex items-center px-3 text-[11px] font-mono text-range-charcoal font-bold" style={{ width: "15%" }}>
+          <div className="h-6 w-full rounded-full bg-[#F3EDE2] overflow-hidden border border-[#E0D8CB]">
+            <div className="h-full bg-[#B35022] transition-all duration-500 flex items-center px-3 text-[11px] font-mono text-white font-bold" style={{ width: "15%" }}>
               15%
             </div>
           </div>
@@ -112,26 +112,26 @@ export function CaseStudyFunnel() {
 
         {/* Step 3: Unqualified Volume */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-mono text-range-muted">
+          <div className="flex items-center justify-between text-xs font-mono text-[#78716C]">
             <span>3. Disqualified Inquiries (Filtered Out by Criteria)</span>
             <span>{formatNumber(parameters.formSubmissions - parameters.qualifiedLeads)} Inquiries (85% Disqualified)</span>
           </div>
-          <div className="h-3 w-full rounded bg-range-surface overflow-hidden border border-range-border">
-            <div className="h-full bg-amber-500/20" style={{ width: "85%" }} />
+          <div className="h-3 w-full rounded-full bg-[#F3EDE2] overflow-hidden border border-[#E0D8CB]">
+            <div className="h-full bg-amber-200" style={{ width: "85%" }} />
           </div>
         </div>
       </div>
 
       {/* Critical Analytical Interpretation Banner */}
-      <div className="rounded-lg border border-range-border bg-range-surface/80 p-5 space-y-3">
-        <div className="flex items-center gap-2 font-display text-sm font-bold text-range-ivory">
-          <Info className="h-4 w-4 text-range-lime" />
+      <div className="rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-5 sm:p-6 space-y-3">
+        <div className="flex items-center gap-2 font-serif text-base font-bold text-[#1C1917]">
+          <Info className="h-4 w-4 text-[#B35022]" />
           <span>Defensible Interpretation Standards</span>
         </div>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-range-ivory-dim">
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-[#57534E]">
           {illustrativeCaseStudy.criticalInterpretations.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2">
-              <span className="text-range-lime font-mono text-[11px] shrink-0 mt-0.5">•</span>
+              <span className="text-[#B35022] font-mono text-[11px] shrink-0 mt-0.5">•</span>
               <span className="leading-relaxed">{item}</span>
             </li>
           ))}
