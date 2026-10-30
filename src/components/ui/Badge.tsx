@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: "lime" | "neutral" | "outline" | "warning";
+  variant?: "terracotta" | "lime" | "neutral" | "outline" | "warning";
   size?: "sm" | "md";
   className?: string;
 }
@@ -16,6 +16,7 @@ export function Badge({
 }: BadgeProps) {
   const variantStyles = {
     // Mailwright terracotta pill badge
+    terracotta: "bg-[#B35022]/10 text-[#B35022] border-[#B35022]/30",
     lime: "bg-[#B35022]/10 text-[#B35022] border-[#B35022]/30",
     neutral: "bg-white border-[#E0D8CB] text-[#44403C] shadow-xs",
     outline: "bg-transparent border-[#D6CABB] text-[#78716C]",
